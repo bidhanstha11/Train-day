@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bidhan's Training Plan</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0e0e10; font-family: Georgia, serif; color: #f0ede8; }
+    button { font-family: Georgia, serif; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+```
+const phases = [
+  {
+    id: 1, label: "Phase 1", sub: "Weeks 1–4", title: "Rebuild the Engine",
+    color: "#e8632a",
+    goal: "Re-establish the gym habit, fix water intake, start moving daily.",
+    days: [
+      { day: "Monday", label: "Chest & Triceps", emoji: "💪", exercises: [
+        { name: "Flat Bench Press", sets: "3", reps: "12", note: "Light weight, focus on form" },
+        { name: "Incline Dumbbell Press", sets: "3", reps: "12", note: "" },
+        { name: "Rope Pulldown", sets: "3", reps: "15", note: "" },
+        { name: "Overhead Tricep Extension", sets: "3", reps: "12", note: "" },
+        { name: "Incline Treadmill Walk", sets: "—", reps: "15 min", note: "8% incline, end of session" },
+      ]},
+      { day: "Tuesday", label: "Rest / Walk", emoji: "🚶", exercises: [
+        { name: "Easy 20–30 min flat walk", sets: "—", reps: "—", note: "Outdoors if possible" },
+      ]},
+      { day: "Wednesday", label: "Back & Biceps", emoji: "🏋️", exercises: [
+        { name: "Lat Pulldown", sets: "3", reps: "12", note: "" },
+        { name: "Chest Supported Row", sets: "3", reps: "12", note: "" },
+        { name: "Seated Row", sets: "3", reps: "12", note: "" },
+        { name: "Incline Dumbbell Curl", sets: "3", reps: "12", note: "" },
+        { name: "Dead Hangs", sets: "3", reps: "20 sec", note: "Grip strength for hiking" },
+      ]},
+      { day: "Thursday", label: "Rest / Walk", emoji: "🚶", exercises: [
+        { name: "Easy 30 min flat walk", sets: "—", reps: "—", note: "Build the habit" },
+      ]},
+      { day: "Friday", label: "Legs & Abs", emoji: "🦵", exercises: [
+        { name: "Barbell Squat", sets: "3", reps: "12", note: "Go deep, heels flat" },
+        { name: "Walking Lunges", sets: "3", reps: "16 steps", note: "Bodyweight only this phase" },
+        { name: "Romanian Deadlift", sets: "3", reps: "12", note: "NEW — protects knees on descents" },
+        { name: "Leg Extension", sets: "3", reps: "15", note: "" },
+        { name: "Plank", sets: "3", reps: "30 sec", note: "" },
+      ]},
+      { day: "Saturday", label: "Cardio", emoji: "🏃", exercises: [
+        { name: "Stair machine or incline treadmill", sets: "—", reps: "20–25 min", note: "Moderate pace, don't sprint" },
+      ]},
+      { day: "Sunday", label: "Full Rest", emoji: "😴", exercises: [
+        { name: "Complete rest", sets: "—", reps: "—", note: "Recovery is training too" },
+      ]},
+    ],
+    habits: [
+      "Drink 2L water daily — set 4 phone alarms",
+      "Eat at least 2 meals a day, one must have protein",
+      "Sleep 7+ hours — muscle is built during sleep",
+      "Weigh yourself once a week, same time, same day",
+    ],
+    milestone: "By week 4: Gym habit locked in, not out of breath climbing 3 flights of stairs",
+  },
+  {
+    id: 2, label: "Phase 2", sub: "Weeks 5–8", title: "Build the Base",
+    color: "#d4a017",
+    goal: "Increase intensity, add elevation cardio, complete first easy hike.",
+    days: [
+      { day: "Monday", label: "Chest & Triceps", emoji: "💪", exercises: [
+        { name: "Flat Bench Press", sets: "4", reps: "10", note: "Increase weight from Phase 1" },
+        { name: "Incline Dumbbell Press", sets: "3", reps: "10", note: "" },
+        { name: "Rope Pulldown", sets: "3", reps: "15", note: "" },
+        { name: "Overhead Tricep Extension", sets: "3", reps: "12", note: "" },
+        { name: "Side Cable Pull", sets: "3", reps: "12", note: "" },
+        { name: "Incline Treadmill Walk", sets: "—", reps: "20 min", note: "10% incline" },
+      ]},
+      { day: "Tuesday", label: "Walk / Jog", emoji: "🏃", exercises: [
+        { name: "Walk/jog intervals", sets: "—", reps: "30 min", note: "3 min walk, 1 min jog — repeat" },
+      ]},
+      { day: "Wednesday", label: "Back & Biceps", emoji: "🏋️", exercises: [
+        { name: "Lat Pulldown", sets: "4", reps: "10", note: "" },
+        { name: "Chest Supported Row", sets: "3", reps: "12", note: "" },
+        { name: "Seated Row", sets: "3", reps: "12", note: "" },
+        { name: "Incline Dumbbell Curl", sets: "3", reps: "12", note: "" },
+        { name: "Extended Arm Pull", sets: "3", reps: "12", note: "" },
+        { name: "Dead Hangs", sets: "3", reps: "30 sec", note: "" },
+      ]},
+      { day: "Thursday", label: "Hike / Walk", emoji: "🥾", exercises: [
+        { name: "Hilly walk or local park with elevation", sets: "—", reps: "45–60 min", note: "Find a route with some hills" },
+      ]},
+      { day: "Friday", label: "Legs & Abs", emoji: "🦵", exercises: [
+        { name: "Barbell Squat", sets: "4", reps: "10", note: "Add weight" },
+        { name: "Walking Lunges with Dumbbells", sets: "3", reps: "20 steps", note: "Light dumbbells now" },
+        { name: "Step-Ups onto bench", sets: "3", reps: "12 each leg", note: "NEW — most hiking-specific move" },
+        { name: "Romanian Deadlift", sets: "3", reps: "12", note: "Add weight" },
+        { name: "Calf Raises", sets: "3", reps: "20", note: "NEW — for stair climbing" },
+        { name: "Plank", sets: "3", reps: "45 sec", note: "" },
+        { name: "Dead Bug", sets: "3", reps: "10 each side", note: "Core stability" },
+      ]},
+      { day: "Saturday", label: "First Real Hike 🎉", emoji: "⛰️", exercises: [
+        { name: "Easy Sydney hike", sets: "—", reps: "2–3 hours", note: "Bondi to Coogee or Karloo Track" },
+      ]},
+      { day: "Sunday", label: "Full Rest", emoji: "😴", exercises: [
+        { name: "Complete rest", sets: "—", reps: "—", note: "" },
+      ]},
+    ],
+    habits: [
+      "Increase water to 2.5–3L per day",
+      "Add a protein source to every single meal",
+      "Download AllTrails app — plan your Saturday hike on Thursday",
+      "Stretch for 10 min after every gym session (calves, quads, hamstrings)",
+    ],
+    milestone: "By week 8: Complete a 2–3 hour hike without stopping. Legs sore but not broken.",
+  },
+  {
+    id: 3, label: "Phase 3", sub: "Weeks 9–16", title: "Hike-Ready",
+    color: "#2a7d4f",
+    goal: "Blue Mountains capable. Loaded pack. Multi-hour hikes weekly.",
+    days: [
+      { day: "Monday", label: "Chest & Shoulders", emoji: "💪", exercises: [
+        { name: "Flat Bench Press", sets: "4", reps: "8–10", note: "Progressive overload" },
+        { name: "Incline Dumbbell Press", sets: "3", reps: "10", note: "" },
+        { name: "Lateral Raise", sets: "3", reps: "15", note: "" },
+        { name: "Shoulder Press", sets: "3", reps: "10", note: "" },
+        { name: "Rear Delt Row", sets: "3", reps: "12", note: "" },
+        { name: "Incline Treadmill Walk", sets: "—", reps: "25 min", note: "12% incline, with 5kg pack" },
+      ]},
+      { day: "Tuesday", label: "Stair Training", emoji: "🪜", exercises: [
+        { name: "Stair repeats (local stairs or gym)", sets: "—", reps: "30 min", note: "Carry your Mark Ryden pack with 5kg inside" },
+      ]},
+      { day: "Wednesday", label: "Back & Biceps", emoji: "🏋️", exercises: [
+        { name: "Lat Pulldown", sets: "4", reps: "10", note: "" },
+        { name: "Chest Supported Row", sets: "4", reps: "10", note: "" },
+        { name: "Seated Row", sets: "3", reps: "12", note: "" },
+        { name: "Incline Dumbbell Curl", sets: "3", reps: "12", note: "" },
+        { name: "Extended Arm Pull", sets: "3", reps: "12", note: "" },
+        { name: "Dead Hangs", sets: "3", reps: "45 sec", note: "" },
+      ]},
+      { day: "Thursday", label: "Hilly Walk with Pack", emoji: "🎒", exercises: [
+        { name: "60 min hilly walk with loaded pack", sets: "—", reps: "5kg pack", note: "Find a route with continuous elevation" },
+      ]},
+      { day: "Friday", label: "Legs & Abs — Heavy", emoji: "🦵", exercises: [
+        { name: "Barbell Squat", sets: "4", reps: "8", note: "Heavy — challenge yourself" },
+        { name: "Walking Lunges with Dumbbells", sets: "4", reps: "24 steps", note: "Heavier dumbbells" },
+        { name: "Step-Ups with Dumbbells", sets: "4", reps: "12 each leg", note: "Increase height if possible" },
+        { name: "Romanian Deadlift", sets: "4", reps: "10", note: "Heavy" },
+        { name: "Calf Raises (weighted)", sets: "3", reps: "20", note: "" },
+        { name: "Plank", sets: "3", reps: "60 sec", note: "" },
+        { name: "Dead Bug", sets: "3", reps: "12 each side", note: "" },
+      ]},
+      { day: "Saturday", label: "Blue Mountains Hike", emoji: "⛰️", exercises: [
+        { name: "Full day Blue Mountains hike", sets: "—", reps: "4–6 hours", note: "Carry 7–10kg pack. Furber Steps or Grand Canyon Walk." },
+      ]},
+      { day: "Sunday", label: "Full Rest", emoji: "😴", exercises: [
+        { name: "Complete rest", sets: "—", reps: "—", note: "You earned it" },
+      ]},
+    ],
+    habits: [
+      "3L water daily — non-negotiable by this phase",
+      "Eat 3 meals per day with protein in each",
+      "Electrolyte tabs before and during every hike",
+      "Weigh pack before every hike — progressively increase load",
+      "Download offline maps before every hike (Maps.me)",
+    ],
+    milestone: "By week 16: Complete a 5–6 hour Blue Mountains hike with a 8–10kg pack comfortably.",
+  },
+];
+
+const nutrition = [
+  { title: "Breakfast", emoji: "🍳", options: ["3 eggs + 2 toast", "Greek yoghurt + banana + handful of oats", "Protein shake + fruit"], note: "Eat within 1 hour of waking up" },
+  { title: "Lunch", emoji: "🍱", options: ["Rice + chicken + veggies", "Tuna sandwich + salad", "Leftovers from dinner"], note: "Biggest meal of the day" },
+  { title: "Pre-Workout Snack", emoji: "🍌", options: ["Banana + peanut butter", "Handful of nuts + dates", "Protein bar"], note: "30–60 min before gym" },
+  { title: "Dinner", emoji: "🍛", options: ["Dal Bhat (perfect for Nepal prep!)", "Chicken + sweet potato + greens", "Stir fry with rice or noodles"], note: "Eat within 2 hours of finishing training" },
+];
+
+const milestones = [
+  { week: "Week 4", achievement: "Gym habit re-established", icon: "🏋️" },
+  { week: "Week 6", achievement: "Not breathless on 3 flights of stairs", icon: "🪜" },
+  { week: "Week 8", achievement: "First 2–3 hour hike completed", icon: "🥾" },
+  { week: "Week 12", achievement: "Berowra to Cowan trail done", icon: "🌿" },
+  { week: "Week 16", achievement: "Full Blue Mountains day with loaded pack", icon: "⛰️" },
+  { week: "Month 6", achievement: "All Sydney training hikes complete", icon: "✅" },
+  { week: "Month 18+", achievement: "Nepal — Island Peak ready", icon: "🏔️" },
+];
+
+function App() {
+  const [activePhase, setActivePhase] = useState(0);
+  const [expandedDay, setExpandedDay] = useState(null);
+  const [activeTab, setActiveTab] = useState("plan");
+  const phase = phases[activePhase];
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#0e0e10", fontFamily: "Georgia, serif", color: "#f0ede8", paddingBottom: 40 }}>
+      <div style={{ background: "linear-gradient(135deg, #1a1a1d 0%, #0e0e10 100%)", borderBottom: "1px solid #2a2a2e", padding: "28px 24px 20px" }}>
+        <div style={{ maxWidth: 640, margin: "0 auto" }}>
+          <div style={{ fontSize: 11, letterSpacing: "0.2em", color: "#888", textTransform: "uppercase", marginBottom: 8, fontFamily: "monospace" }}>BIDHAN'S TRAINING PLAN</div>
+          <h1 style={{ margin: 0, fontSize: 26, fontWeight: "normal", lineHeight: 1.2 }}>From Zero to <span style={{ color: "#e8632a", fontStyle: "italic" }}>Nepal Ready</span></h1>
+          <p style={{ margin: "8px 0 0", fontSize: 13, color: "#888", fontFamily: "monospace" }}>75kg · 5'5" · 16 Weeks · Sydney → Himalaya</p>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 640, margin: "0 auto", padding: "0 24px" }}>
+        <div style={{ display: "flex", gap: 0, borderBottom: "1px solid #2a2a2e", marginTop: 20 }}>
+          {["plan", "nutrition", "milestones"].map(tab => (
+            <button key={tab} onClick={() => setActiveTab(tab)} style={{
+              background: "none", border: "none",
+              borderBottom: activeTab === tab ? "2px solid #e8632a" : "2px solid transparent",
+              color: activeTab === tab ? "#f0ede8" : "#666",
+              padding: "10px 18px", fontSize: 12, letterSpacing: "0.12em",
+              textTransform: "uppercase", cursor: "pointer", fontFamily: "monospace",
+            }}>
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 640, margin: "0 auto", padding: "24px 24px 0" }}>
+
+        {activeTab === "plan" && (
+          <div>
+            <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
+              {phases.map((p, i) => (
+                <button key={p.id} onClick={() => { setActivePhase(i); setExpandedDay(null); }} style={{
+                  flex: 1, background: activePhase === i ? p.color : "#1a1a1d",
+                  border: `1px solid ${activePhase === i ? p.color : "#2a2a2e"}`,
+                  borderRadius: 8, padding: "12px 8px", cursor: "pointer",
+                  color: activePhase === i ? "#fff" : "#888", textAlign: "center",
+                }}>
+                  <div style={{ fontSize: 11, fontFamily: "monospace", letterSpacing: "0.1em" }}>{p.label}</div>
+                  <div style={{ fontSize: 10, color: activePhase === i ? "rgba(255,255,255,0.7)" : "#555", fontFamily: "monospace", marginTop: 2 }}>{p.sub}</div>
+                </button>
+              ))}
+            </div>
+
+            <div style={{ background: "#1a1a1d", border: `1px solid ${phase.color}33`, borderLeft: `3px solid ${phase.color}`, borderRadius: 10, padding: "16px 18px", marginBottom: 20 }}>
+              <div style={{ fontSize: 18, marginBottom: 4 }}>{phase.title}</div>
+              <div style={{ fontSize: 13, color: "#aaa", fontFamily: "monospace" }}>{phase.goal}</div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
+              {phase.days.map((d, i) => (
+                <div key={i}>
+                  <button onClick={() => setExpandedDay(expandedDay === i ? null : i)} style={{
+                    width: "100%", background: expandedDay === i ? "#1e1e22" : "#161618",
+                    border: `1px solid ${expandedDay === i ? phase.color + "55" : "#2a2a2e"}`,
+                    borderRadius: 8, padding: "14px 16px", cursor: "pointer",
+                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                    color: "#f0ede8", textAlign: "left",
+                  }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <span style={{ fontSize: 20 }}>{d.emoji}</span>
+                      <div>
+                        <div style={{ fontSize: 13, fontFamily: "monospace", color: "#666", marginBottom: 2 }}>{d.day}</div>
+                        <div style={{ fontSize: 15 }}>{d.label}</div>
+                      </div>
+                    </div>
+                    <span style={{ color: "#555", fontSize: 18 }}>{expandedDay === i ? "↓" : "›"}</span>
+                  </button>
+
+                  {expandedDay === i && (
+                    <div style={{ background: "#131315", border: "1px solid #2a2a2e", borderTop: "none", borderRadius: "0 0 8px 8px" }}>
+                      <table style={{ width: "100%", borderCollapse: "collapse" }}>
+                        <thead>
+                          <tr style={{ borderBottom: "1px solid #2a2a2e" }}>
+                            <th style={{ padding: "8px 16px", textAlign: "left", fontSize: 10, color: "#555", fontFamily: "monospace", fontWeight: "normal" }}>EXERCISE</th>
+                            <th style={{ padding: "8px 10px", textAlign: "center", fontSize: 10, color: "#555", fontFamily: "monospace", fontWeight: "normal" }}>SETS</th>
+                            <th style={{ padding: "8px 10px", textAlign: "center", fontSize: 10, color: "#555", fontFamily: "monospace", fontWeight: "normal" }}>REPS</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {d.exercises.map((ex, j) => (
+                            <tr key={j} style={{ borderBottom: j < d.exercises.length - 1 ? "1px solid #1e1e22" : "none" }}>
+                              <td style={{ padding: "10px 16px" }}>
+                                <div style={{ fontSize: 14 }}>{ex.name}</div>
+                                {ex.note && <div style={{ fontSize: 11, color: phase.color, fontFamily: "monospace", marginTop: 2 }}>{ex.note}</div>}
+                              </td>
+                              <td style={{ padding: "10px", textAlign: "center", fontSize: 13, fontFamily: "monospace", color: "#aaa" }}>{ex.sets}</td>
+                              <td style={{ padding: "10px", textAlign: "center", fontSize: 13, fontFamily: "monospace", color: "#aaa" }}>{ex.reps}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div style={{ background: "#1a1a1d", border: "1px solid #2a2a2e", borderRadius: 10, padding: "16px 18px", marginBottom: 16 }}>
+              <div style={{ fontSize: 11, letterSpacing: "0.15em", color: "#888", fontFamily: "monospace", textTransform: "uppercase", marginBottom: 12 }}>Daily Habits This Phase</div>
+              {phase.habits.map((h, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 8 }}>
+                  <span style={{ color: phase.color, fontSize: 14, marginTop: 1 }}>→</span>
+                  <span style={{ fontSize: 13, color: "#ccc", lineHeight: 1.5 }}>{h}</span>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ background: `${phase.color}11`, border: `1px solid ${phase.color}44`, borderRadius: 10, padding: "14px 18px", display: "flex", gap: 12, alignItems: "center" }}>
+              <span style={{ fontSize: 22 }}>🎯</span>
+              <div>
+                <div style={{ fontSize: 11, color: phase.color, fontFamily: "monospace", letterSpacing: "0.1em", marginBottom: 4 }}>PHASE GOAL</div>
+                <div style={{ fontSize: 13, color: "#e0ddd8" }}>{phase.milestone}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "nutrition" && (
+          <div>
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontSize: 16, marginBottom: 6 }}>Keep It Simple</div>
+              <div style={{ fontSize: 13, color: "#888", fontFamily: "monospace", lineHeight: 1.6 }}>
+                You don't need a perfect diet. You need <span style={{ color: "#e8632a" }}>3 meals + protein + water.</span>
+              </div>
+            </div>
+
+            <div style={{ background: "#1a1a1d", border: "1px solid #2a2a2e", borderRadius: 10, padding: "16px 18px", marginBottom: 16 }}>
+              <div style={{ fontSize: 11, letterSpacing: "0.15em", color: "#888", fontFamily: "monospace", textTransform: "uppercase", marginBottom: 12 }}>💧 Daily Water Target — 3 Litres</div>
+              <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                {["9am", "12pm", "4pm", "8pm"].map((time, i) => (
+                  <div key={i} style={{ flex: 1, background: "#0e0e10", border: "1px solid #2a2a2e", borderRadius: 8, padding: "12px 6px", textAlign: "center" }}>
+                    <div style={{ fontSize: 18, marginBottom: 4 }}>💧</div>
+                    <div style={{ fontSize: 11, fontFamily: "monospace", color: "#666" }}>{time}</div>
+                    <div style={{ fontSize: 10, fontFamily: "monospace", color: "#444" }}>750ml</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ fontSize: 12, color: "#555", fontFamily: "monospace" }}>→ Set 4 phone alarms. Drink 750ml at each. Done.</div>
+            </div>
+
+            {nutrition.map((meal, i) => (
+              <div key={i} style={{ background: "#1a1a1d", border: "1px solid #2a2a2e", borderRadius: 10, padding: "16px 18px", marginBottom: 10 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                  <span style={{ fontSize: 22 }}>{meal.emoji}</span>
+                  <div>
+                    <div style={{ fontSize: 15 }}>{meal.title}</div>
+                    <div style={{ fontSize: 11, color: "#e8632a", fontFamily: "monospace" }}>{meal.note}</div>
+                  </div>
+                </div>
+                {meal.options.map((opt, j) => (
+                  <div key={j} style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 5 }}>
+                    <span style={{ color: "#444", fontSize: 12 }}>○</span>
+                    <span style={{ fontSize: 13, color: "#bbb" }}>{opt}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+
+            <div style={{ background: "#1a2a1e", border: "1px solid #2a7d4f44", borderLeft: "3px solid #2a7d4f", borderRadius: 10, padding: "16px 18px" }}>
+              <div style={{ fontSize: 11, letterSpacing: "0.15em", color: "#2a7d4f", fontFamily: "monospace", textTransform: "uppercase", marginBottom: 12 }}>🥾 Hike Day Nutrition</div>
+              {["Eat a real breakfast 1–2 hours before starting", "Pack: trail mix, energy bars, 1–2 bananas, jerky", "Drink 500ml water before you leave the car", "Eat a small snack every 60–90 min on trail", "Electrolyte tab in your water if hiking 3+ hours", "Eat a protein-rich meal within 2 hours of finishing"].map((tip, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 6 }}>
+                  <span style={{ color: "#2a7d4f", fontSize: 13, marginTop: 1 }}>→</span>
+                  <span style={{ fontSize: 13, color: "#ccc", lineHeight: 1.5 }}>{tip}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === "milestones" && (
+          <div>
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontSize: 16, marginBottom: 6 }}>Your Road to Nepal</div>
+              <div style={{ fontSize: 13, color: "#888", fontFamily: "monospace" }}>Track your progress milestone by milestone.</div>
+            </div>
+
+            <div style={{ position: "relative" }}>
+              <div style={{ position: "absolute", left: 20, top: 24, bottom: 24, width: 1, background: "linear-gradient(to bottom, #e8632a, #d4a017, #2a7d4f, #1a6bb5)" }} />
+              {milestones.map((m, i) => (
+                <div key={i} style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 20, position: "relative" }}>
+                  <div style={{ width: 40, height: 40, background: "#0e0e10", border: `2px solid ${i < 2 ? "#e8632a" : i < 4 ? "#d4a017" : i < 6 ? "#2a7d4f" : "#1a6bb5"}`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0, zIndex: 1 }}>
+                    {m.icon}
+                  </div>
+                  <div style={{ flex: 1, background: "#1a1a1d", border: "1px solid #2a2a2e", borderRadius: 10, padding: "12px 16px", marginTop: 4 }}>
+                    <div style={{ fontSize: 11, fontFamily: "monospace", color: "#666", marginBottom: 4 }}>{m.week}</div>
+                    <div style={{ fontSize: 14, color: "#e0ddd8" }}>{m.achievement}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ background: "#1a1520", border: "1px solid #3a2a4a", borderRadius: 10, padding: "16px 18px", marginTop: 8 }}>
+              <div style={{ fontSize: 13, color: "#aaa", lineHeight: 1.7, fontStyle: "italic" }}>
+                "The gap between where you are and where you want to be is just <span style={{ color: "#e8632a" }}>consistent small actions</span>. You don't need to be an athlete. You just need to keep showing up."
+              </div>
+              <div style={{ fontSize: 11, fontFamily: "monospace", color: "#555", marginTop: 8 }}>— Nepal will wait. Start this Monday.</div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.render(<App />, document.getElementById("root"));
+```
+
+  </script>
+</body>
+</html>
